@@ -8,6 +8,11 @@
   --rc-color-dark: #9dcedd;
 }
 
+[data-callout="proof"] {
+  --rc-color-light: #64748b;
+  --rc-color-dark: #94a3b8;
+}
+
 /* Keep table grids legible against the tinted callout background. */
 .callout table th,
 .callout table td {

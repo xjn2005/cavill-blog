@@ -2,6 +2,7 @@
 title: "How Google Ranks the Web"
 description: "An intuitive guide to PageRank: how random walks, link structure, and the damping factor help Google rank pages across the web."
 pubDatetime: 2026-07-27T08:35:23.184Z
+featured: true
 tags:
   - PageRank
 draft: false
