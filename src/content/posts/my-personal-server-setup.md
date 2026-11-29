@@ -25,7 +25,7 @@ draft: false
 | CPU        | 2 核                   |
 | 内存       | 2 GB                   |
 | 系统盘     | 40 GB                  |
-| 操作系统   | Alibaba Cloud Linux 3  |
+| 操作系统   | Linux  |
 | 容器       | Docker、Docker Compose |
 | Web 服务器 | Nginx                  |
 
