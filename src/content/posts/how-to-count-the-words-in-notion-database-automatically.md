@@ -244,5 +244,5 @@ if __name__ == "__main__":
 
 这样，我们就大功告成了。
 
->[!rant]By the way
->由于目前准备长期使用Notion编辑周刊，可能以后会持续更新关于Notion的使用技巧。
+> [!rant]By the way
+> 由于目前准备长期使用Notion编辑周刊，可能以后会持续更新关于Notion的使用技巧。

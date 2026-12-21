@@ -58,7 +58,6 @@ add_executable(hello main.cpp)
 - `project` 用来声明项目名称和使用的语言。这里的项目名是 `hello_cmake`，语言是 `CXX`，也就是 C++。
 - `add_executable` 用来声明一个可执行目标。它的意思是：我要生成一个名为 `hello` 的可执行程序，它由 `main.cpp` 编译而来。
 
-
 ## 构建项目
 
 在项目根目录下，不建议直接把构建产物生成在源码目录里。更常见的做法是创建一个单独的 `build` 目录：
@@ -74,7 +73,8 @@ cmake --build build
 cmake -S . -B build
 ```
 
-其中 
+其中
+
 - `-S .` 表示源码目录是当前目录
 - `-B build` 表示构建目录是 `build`。CMake 会读取 `CMakeLists.txt`，检查编译器和环境，然后在 `build` 目录里生成真正的构建文件。
 
@@ -159,7 +159,6 @@ hello-cmake/
 
 > [!INFO] INFO
 > `.hpp` 是 C++ 项目中常见的头文件后缀，通常用来表示「这里面放的是 C++ 的声明」。它和 `.h` 在编译器眼里没有本质区别，更多是一种命名习惯。有人喜欢用 `.h` 同时写 C 和 C++ 头文件，也有人用 `.hpp` 来提醒自己这是 C++ 头文件。
-
 
 头文件 `include/greeter.hpp`：
 

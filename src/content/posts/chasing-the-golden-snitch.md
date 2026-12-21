@@ -1,6 +1,6 @@
 ---
 title: "Chasing the Golden Snitch"
-description:  "In the world of Quidditch, catching the Golden Snitch is not just a matter of speed. By viewing it as a moving target in an uncertain environment, we explore how search algorithms, Bayesian inference, and particle filters help a seeker locate what cannot be directly observed."
+description: "In the world of Quidditch, catching the Golden Snitch is not just a matter of speed. By viewing it as a moving target in an uncertain environment, we explore how search algorithms, Bayesian inference, and particle filters help a seeker locate what cannot be directly observed."
 pubDatetime: 2026-07-24T01:28:19.058Z
 tags:
   - Harry Potter
@@ -20,12 +20,16 @@ draft: false
 那么我们关注的重点就是在这场magic game里，搜寻手如何在一个不断变化的环境中追踪一个随机移动目标？
 
 ## Table of contents
+
 ## Brute-force Search
+
 最简单和朴素的想法就是把场地的任何一个位置都搜寻一遍，这样我们总是可以找到对吧？但问题在于在一个三维空间进行这种搜寻方式需要损耗的时间和精力是无法接受的，效率过低。而且Golden Snitch还在高速移动，所以对于比赛而言，这是下策。
 
 ## Greedy Search
+
 暴力搜索的问题就在于这种方式会忽略种种对于提高搜寻概率的条件置若罔闻，原著中这样写道：
->And then he saw it. A spearing flash of gold, a flutter of tiny wings — the Snitch.
+
+> And then he saw it. A spearing flash of gold, a flutter of tiny wings — the Snitch.
 
 这告诉我们一个信息，Golden Snitch经过的地方会留下a flash of gold。这对我们来说非常重要，那么我们在看到光芒之后会优先选择前往它出现的地方，这是一个很自然的想法。但问题在于Golden Snitch会高速移动，那么等到搜寻手赶到上一次Golden Snitch出现的位置，可能它已经逃之夭夭了。所以这种方法也被否决了。
 
@@ -39,48 +43,67 @@ draft: false
 一开始，由于搜寻手没有任何信息。我们假设Golden Snitch 出现在任何位置的概率相同，即服从均匀分布。
 
 设：当Golden Snitch经过$(x_0,y_0,z_0)$时，会在该位置留下一道强度为 $I_0$ 的光芒。残光随着时间 $t$ 指数衰减：
+
 $$
 I(t) = I_0 e^{-\lambda t}
 $$
+
 其中 $\lambda$ 是衰减系数，我们在时间 $t$ 观察到光芒的强度为 $I(t)$。
 所以我们可以通过贝叶斯定理来更新 Golden Snitch 出现在 $(x_0,y_0,z_0)$ 的概率：
+
 $$
 P(x_0,y_0,z_0|I(t)) = \frac{P(I(t)|x_0,y_0,z_0) P(x_0,y_0,z_0)}{P(I(t))}
 $$
+
 其中：
+
 - $P(I(t)|x_0,y_0,z_0)$ 是当Golden Snitch经过 $(x_0,y_0,z_0)$时 我们观察到光芒强度为 $I(t)$ 的概率。我们可以假设这个概率与光芒强度成正比，即：
+
 $$
 P(I(t)|x_0,y_0,z_0) \propto I(t)
 $$
+
 - $P(x_0,y_0,z_0)$ 是在没有任何观测信息时，Golden Snitch 出现在 $(x_0,y_0,z_0)$ 的先验概率。由于我们假设 Golden Snitch 出现在任何位置的概率相同，所以：
+
 $$
 P(x_0,y_0,z_0) = \frac{1}{V}
 $$
+
 其中 $V$ 是球场的体积。
+
 - $P(I(t))$ 是在时间 $t$ 观察到光芒强度为 $I(t)$ 的总概率，可以通过对所有可能位置的积分计算得到：
+
 $$
 P(I(t)) = \int_V P(I(t)|x,y,z) P(x,y,z) \, dx \, dy \, dz
 $$
+
 通过以上公式，我们可以不断更新每个位置的概率分布，从而指导搜寻手前往最有可能出现 Golden Snitch 的位置进行搜寻。
 
 ## From Search to Tracking
 
 但是我们也说过，Golden Snitch是一个高速移动的目标，所以我们不能仅仅依赖于当前的概率分布来进行搜寻,不然和Greedy Search好像没什么差别。我们需要考虑到Golden Snitch的运动轨迹和速度，从而进行动态追踪。
 为了描述 Golden Snitch 的运动，我们需要引入一个状态,它在 $t$ 时刻的位置
+
 $$
 \mathbf{x}_t = (x_t, y_t, z_t)
 $$
+
 但是，仅仅知道位置是不够的。例如，如果我们知道 Golden Snitch 当前位于某个位置：
+
 $$
 \mathbf{x}_{t-1}
 $$
+
 我们仍然无法预测它下一秒会出现在哪里，因为它可能向任意方向移动。
 因此，我们还需要考虑它的速度：
+
 $$
 \mathbf{v}_{t-1}
 $$
+
 其中 $\mathbf{v}_{t-1}$ 表示 Golden Snitch 在上一时刻的运动速度。
 在一个简单的运动模型中，我们假设 Golden Snitch 下一时刻的位置由当前的位置、速度以及随机扰动共同决定，满足马尔科夫性质：
+
 $$
 \mathbf{x}_t
 =
@@ -154,7 +177,6 @@ $$
 - $P(\mathbf{x}_t|I_{1:t-1})$ 是 Prediction Step 得到的预测结果；
 - $P(I_t|\mathbf{x}_t)$ 表示如果 Golden Snitch 位于某个位置，观察到当前光芒的可能性；
 - $P(\mathbf{x}_t|I_{1:t})$ 是结合新观测后的最终估计。
-
 
 这个过程不断循环,直到搜寻手成功抓住 Golden Snitch。
 不过话说回来，虽然在理论上，我们完全可以通过上述公式精确地描述 Golden Snitch 的概率分布。然而，在实际计算中，由于 Quidditch 球场是一个连续的三维空间，直接计算这种高维积分往往十分困难。

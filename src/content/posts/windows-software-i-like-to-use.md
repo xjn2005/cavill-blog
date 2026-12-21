@@ -43,7 +43,6 @@ draft: false
 
 一款为Windows量身定做的开源PDF阅读器，精巧优雅，深受好评。
 
-
 <figure style="max-width: 620px; margin: 1.5rem auto; text-align: center;">
   <img
     src="https://cdn.jsdelivr.net/gh/xjn2005/my-blog-images/img/20261128160311829.png"
@@ -60,7 +59,6 @@ draft: false
 ## Readest
 
 一款我很喜欢的开源阅读器，我经常用它看电子书，最好配合[Anna's Archive](https://annas-archive.gd/slow_download/7e7eb756af2946d9a61c5e20101d94ee/0/0)使用。
-
 
 <figure style="max-width: 620px; margin: 1.5rem auto; text-align: center;">
   <img
