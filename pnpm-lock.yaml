@@ -27,8 +27,8 @@ importers:
         specifier: ^3.7.3
         version: 3.7.3
       '@cavillxu/astro-md-format':
-        specifier: ^0.1.5
-        version: 0.1.5(astro@7.3.6(@astrojs/markdown-remark@7.3.2)(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: ^0.1.6
+        version: 0.1.6(astro@7.3.6(@astrojs/markdown-remark@7.3.2)(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))
       '@tailwindcss/vite':
         specifier: ^4.3.2
         version: 4.3.2(vite@8.2.0(@types/node@26.1.2)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1))
@@ -487,8 +487,8 @@ packages:
     resolution: {integrity: sha512-CuNiSqg7+e1cO/GjffyMOm5Tt2jUF9CWHHnvQ/UkqvtkGfHdgwEC0wpmq7fkN3gxwpRnrAN0WzO3vREKmNolMQ==}
     engines: {node: '>=18'}
 
-  '@cavillxu/astro-md-format@0.1.5':
-    resolution: {integrity: sha512-jmpcB6vDq3qJdCtFSo9ud+Wg1KzXHsPcBl3CYWULnCkDaMuPAamUlHazROvocBpmpg/Bn1LyXObKUm679gKQXw==}
+  '@cavillxu/astro-md-format@0.1.6':
+    resolution: {integrity: sha512-q4PL68Pm5UUYf7HVNx/qWzbG3sJNGEMWdswr/H/XiIC5BrW7xHWxxyEyUQYGR/QzhJ3odryfQ7vxEUd53nUn2g==}
     peerDependencies:
       astro: '>=5.0.0'
 
@@ -4548,7 +4548,7 @@ snapshots:
     dependencies:
       fontkitten: 1.0.3
 
-  '@cavillxu/astro-md-format@0.1.5(astro@7.3.6(@astrojs/markdown-remark@7.3.2)(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@cavillxu/astro-md-format@0.1.6(astro@7.3.6(@astrojs/markdown-remark@7.3.2)(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       astro: 7.3.6(@astrojs/markdown-remark@7.3.2)(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.1)
 
