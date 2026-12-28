@@ -29,6 +29,12 @@ import config from "./astro-paper.config";
 
 export default defineConfig({
   site: config.site.url,
+  redirects: {
+    "/posts/p-v-operations":
+      "/posts/process-synchronization-and-mutual-exclusion/",
+    "/posts/producer-consumer-and-readers-writers":
+      "/posts/process-synchronization-and-mutual-exclusion/",
+  },
   integrations: [
     react(),
     mdx(),
